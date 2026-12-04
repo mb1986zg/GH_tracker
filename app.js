@@ -155,6 +155,11 @@ function giveBack(used) {
 
 function incN(x, d) { S.needles[x] = Math.max(0, (S.needles[x] || 0) + d); save(); stock(); }
 
+function clearN(x) {
+  if (!confirm('Obrisati zalihu igli ' + x + ' mm (' + (S.needles[x] || 0) + ' kom)?')) return;
+  S.needles[x] = 0; save(); stock();
+}
+
 function setN(x) {
   const v = parseInt($('ni' + x).value, 10);
   if (isNaN(v) || v < 0) return toast('Unesi broj 0 ili više');
@@ -205,7 +210,7 @@ function stock() {
     return `<div class="li"><span><b>Pen ${i + 1}</b>: ${mg(p.left)} / ${mg(p.mg)} mg${low ? ' <i>(ispod doze, baci)</i>' : ''}</span><button class="sec" onclick="delPen(${p.id})">Obriši</button></div>`;
   }).join('') || '<small>Nema penova.</small>';
   const sz = [5, 10, 15].map(x => `<option>${x}</option>`).join('');
-  const nl = [4, 5, 6, 8].map(x => `<div class="li"><span>${x} mm: <b>${S.needles[x] || 0}</b> kom</span><span><button class="sec" onclick="incN(${x},-1)">−</button> <button class="sec" onclick="incN(${x},1)">+</button></span></div>`).join('');
+  const nl = [4, 5, 6, 8].map(x => `<div class="li"><span>${x} mm: <b>${S.needles[x] || 0}</b> kom</span><span><button class="sec" onclick="incN(${x},-1)">−</button> <button class="sec" onclick="incN(${x},1)">+</button> <button class="sec" onclick="clearN(${x})">Obriši</button></span></div>`).join('');
 const nsz = [4, 5, 6, 8].map(x => `<option${x == S.nsize ? ' selected' : ''}>${x}</option>`).join('');$('t1').innerHTML = `
   <div class="card"><h3>Penovi</h3><b>Ukupno: ${mg(tot)} mg</b>${q ? ` (≈ ${nd} doza)` : ''}
     ${pens}
