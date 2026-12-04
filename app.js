@@ -331,22 +331,16 @@ function saveSet() {
 function mv(i, d) { const j = i + d; if (j < 0 || j >= S.sites.length) return; [S.sites[i], S.sites[j]] = [S.sites[j], S.sites[i]]; save(); settings(); }
 
 function exp() {
-  try {
-    let box = document.getElementById('expbox');
-    if (!box) {
-      box = document.createElement('textarea');
-      box.id = 'expbox';
-      box.readOnly = true;
-      box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;height:45vh;z-index:40;font-size:12px;background:#fff;color:#000;border:2px solid #2a7f62;border-radius:10px;padding:8px';
-      document.body.appendChild(box);
-    }
-    box.value = JSON.stringify(S, null, 1);
-    box.style.display = 'block';
-    box.focus(); box.select();
-    alert('Podaci su prikazani na dnu ekrana. Dodirnite tekst i odaberite Kopiraj. Zatim ga zalijepite u bilješke i spremite kao backup.json.');
-  } catch (e) {
-    alert('Greška izvoza: ' + e.message);
-  }
+  const txt = JSON.stringify(S, null, 1);
+  const name = 'gh-tracker-' + today() + '.json';
+  const url = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 2000);
+  toast('Preuzimanje: ' + name);
 }
 
 function imp(e) {
