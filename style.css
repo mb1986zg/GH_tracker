@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f4;color:#1c2a24;padding-bottom:40px}
+header{background:#2a7f62;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;text-align:center}
+header h1{margin:0;font-size:22px}
+header div{font-size:14px;opacity:.9}
+nav{display:flex;position:sticky;top:0;background:#fff;box-shadow:0 1px 4px #0002;z-index:5}
+nav button{flex:1;width:auto;border:0;background:none;color:#5d7068;padding:12px 2px;margin:0;font-size:15px;border-bottom:3px solid transparent;border-radius:0}
+nav button.on{border-color:#2a7f62;color:#2a7f62;font-weight:700}
+main section{display:none;padding:8px}
+main section.on{display:block}
+.card{background:#fff;border-radius:12px;padding:12px;margin:8px 0;box-shadow:0 1px 3px #0001}
+.card h3{margin:0 0 8px;font-size:17px}
+input,select,button{font-size:16px;padding:10px;margin:4px 0;width:100%;border:1px solid #bcc9c2;border-radius:8px;background:#fff}
+input[type=checkbox]{width:auto;margin-right:8px}
+label{display:block;margin:6px 0}
+button{background:#2a7f62;color:#fff;border:0;font-weight:600}
+button.sec{background:#e3ebe7;color:#1c2a24}
+button.big{padding:14px;font-size:17px;margin:8px 0}
+button.big.done{background:#1f9d55}
+.row{display:flex;gap:6px;align-items:center}
+.row select,.row button{width:auto;flex:1}
+.row .grow{flex:2;text-align:center;font-size:18px}
+.row button{flex:0 0 48px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eee}
+.li button{width:auto;padding:6px 12px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{text-align:center;font-size:12px;color:#667;padding:4px 0}
+.c{min-height:86px;background:#fff;border-radius:8px;padding:3px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:11px;line-height:1.15;overflow:hidden}
+.c b{font-size:14px}
+.c span{font-weight:600;color:#245}
+.c i{font-style:normal;color:#a15c00;font-size:10px}
+.c u{text-decoration:none;color:#1f9d55;font-size:20px;font-weight:700;min-height:22px}
+.c.t{outline:2px solid #2a7f62}
+.c.ok{background:#e4f6ea}
+canvas{width:100%;height:160px}
+#mod{display:none;position:fixed;inset:0;background:#0007;z-index:20;padding:20px;overflow:auto}
+#mod.show{display:block}
+#toast{position:fixed;left:10px;right:10px;bottom:20px;background:#a15c00;color:#fff;padding:14px;border-radius:10px;display:none;z-index:30}
