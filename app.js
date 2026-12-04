@@ -9,6 +9,7 @@ const DEF = {
     .map(a => ({ id: a[0], n: a[1], a: a[2], on: true })),
   log: {}, needles: { 4: 0, 5: 0, 6: 0, 8: 0 }, nsize: 4, penMg: 0, penDate: '', meas: [], rf: '', rt: ''
 };
+
 let S;
 try { S = Object.assign(structuredClone(DEF), JSON.parse(localStorage[K])); } catch (e) { S = structuredClone(DEF); }
 const save = () => localStorage[K] = JSON.stringify(S);
