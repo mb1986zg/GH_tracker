@@ -355,9 +355,10 @@ function saveSet() {
 function mv(i, d) { const j = i + d; if (j < 0 || j >= S.sites.length) return; [S.sites[i], S.sites[j]] = [S.sites[j], S.sites[i]]; save(); settings(); }
 
 function exp() {
-  const txt = JSON.stringify(S, null, 1);
-  const name = 'gh-tracker-' + today() + '.json';
-  const url = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+  const n = new Date();
+  const stamp = today() + '_' + p2(n.getHours()) + '-' + p2(n.getMinutes());
+  const name = 'gh-tracker-' + stamp + '.json';
+  const url = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
   const a = document.createElement('a');
   a.href = url;
   a.download = name;
