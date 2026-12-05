@@ -131,7 +131,11 @@ function setDone(k, v, stk) {
     S.needles[L.ns] = (S.needles[L.ns] || 0) + 1;
     delete L.mg; delete L.ns; delete L.used;
   }
-  save(); render(); if (v && stk) alerts();
+    save(); render();
+  if (v && stk) {
+    alerts();
+    if (confirm('Želite li sada napraviti sigurnosnu kopiju podataka?')) exp();
+  }
 }
 
 function totalMg() { return S.pens.reduce((s, p) => s + p.left, 0); }
