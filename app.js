@@ -229,7 +229,7 @@ const nsz = [4, 5, 6, 8].map(x => `<option${x == S.nsize ? ' selected' : ''}>${x
     Trenutno koristimo<select id="na" onchange="S.nsize=+this.value;save();stock()">${nsz}</select>
     <small>Obavijest kad padne ispod 10 kom.</small>
   </div>
-  <div class="card"><h3>Doza</h3>${S.doses.slice().sort((a, b) => a.until < b.until ? -1 : 1).map(d => `<div class="li"><span>do ${fmt(d.until)}: <b>${mg(d.mg)} mg</b></span><button class="sec" onclick="delDose('${d.until}',${d.mg})">✕</button></div>`).join('') || '<small>Nema unesenih doza.</small>'}
+  <div class="card"><h3>Doza</h3>${S.doses.slice().sort((a, b) => a.until < b.until ? -1 : 1).map((d, i) => `<div class="li"><span>do ${fmt(d.until)}: <b>${mg(d.mg)} mg</b></span><span><button class="sec" onclick="editDose(${i})">Uredi</button> <button class="sec" onclick="delDose('${d.until}',${d.mg})">✕</button></span></div>`).join('') || '<small>Nema unesenih doza.</small>'}
     Doza vrijedi do datuma${dsel('du', today(), 2024, 2040)}
     Doza (mg)<input id="dm" inputmode="decimal" placeholder="npr. 0,425">
     <button onclick="addDose()">Dodaj dozu</button></div>`;
@@ -252,6 +252,26 @@ function addN() {
 function addDose() { const v = num($('dm').value); if (!(v > 0)) return toast('Unesi dozu'); S.doses.push({ until: gd('du'), mg: v }); save(); stock(); }
 
 function delDose(u, m) { const i = S.doses.findIndex(d => d.until == u && d.mg == m); if (i >= 0) S.doses.splice(i, 1); save(); stock(); }
+
+function editDose(i) {
+  const list = S.doses.slice().sort((a, b) => a.until < b.until ? -1 : 1);
+  const d = list[i];
+  if (!d) return;
+  $('mod').innerHTML = `<div class="card"><h3>Uredi dozu</h3>
+    Doza vrijedi do datuma${dsel('ed', d.until, 2024, 2040)}
+    Doza (mg)<input id="edm" inputmode="decimal" value="${mg(d.mg)}">
+    <button onclick="saveDose('${d.until}',${d.mg})">Spremi</button>
+    <button class="sec" onclick="closeMod()">Odustani</button></div>`;
+  $('mod').className = 'show';
+}
+
+function saveDose(oldUntil, oldMg) {
+  const v = num($('edm').value);
+  if (!(v > 0)) return toast('Unesi dozu');
+  const i = S.doses.findIndex(d => d.until == oldUntil && d.mg == oldMg);
+  if (i >= 0) S.doses[i] = { until: gd('ed'), mg: v };
+  save(); closeMod(); stock();
+}
 
 function alerts() {
   const q = doseOf(today());
@@ -401,5 +421,4 @@ window.addEventListener('popstate', () => {
   if (confirm('Želite li izaći iz aplikacije?')) {
     exiting = true;
     history.go(-2);
-  }
-});
+  }})
